@@ -1,73 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beat the Chill</title>
-  <meta name="description" content="Race the setting sun: chop every tree and gather the wood before the freezing night.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪓</text></svg>">
-
+  <meta name="description" content="Three.js survival game prototype: race the sunset, chop trees and light a fire before midnight, plus its design system.">
+  <meta name="theme-color" content="#05060f">
+  <meta property="og:title" content="Beat the Chill">
+  <meta property="og:description" content="Three.js survival game prototype: race the sunset, chop trees and light a fire before midnight, plus its design system.">
+  <meta property="og:image" content="https://createdbyjerry.github.io/beat-the-chill/docs/og-image.png">
+  <meta property="og:url" content="https://createdbyjerry.github.io/beat-the-chill/">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/app.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- tokens.css is generated from tokens/tokens.json — load it before styles.css -->
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  } }
+  </script>
 </head>
-<body>
-<div id="app">
+<body class="game">
+<main id="app">
+  <h1 class="sr-only">Beat the Chill</h1>
+
   <div id="hud-top">
     <div id="timer-block" class="panel hud-roots">
       <div class="eyebrow">Time</div>
-      <div id="timer-value">00:00.0</div>
+      <div id="timer-value" class="hud-timer">00:00.0</div>
     </div>
   </div>
 
   <div id="total-block" class="panel hud-roots">
     <div class="eyebrow">Wood</div>
-    <div id="total-count">0 / 0</div>
+    <div id="total-count" class="hud-count" aria-live="polite">0 / 0</div>
   </div>
 
   <div id="touch-controls">
     <div class="pad">
-      <button class="padbtn" id="btn-pause" title="Pause" aria-label="Pause">
-        <svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.5" height="12" rx="0.5"/><rect x="11.5" y="4" width="3.5" height="12" rx="0.5"/></svg>
+      <button type="button" class="padbtn" id="btn-pause" title="Pause" aria-label="Pause">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.5" height="12" rx="0.5"/><rect x="11.5" y="4" width="3.5" height="12" rx="0.5"/></svg>
       </button>
-      <button class="padbtn" id="btn-up" aria-label="Forward">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 7.5l5 5"/></svg>
+      <button type="button" class="padbtn" id="btn-up" aria-label="Forward">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5"/></svg>
       </button>
-      <button class="padbtn" id="btn-left" aria-label="Turn left">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 5 7.5 10l5 5"/></svg>
+      <button type="button" class="padbtn" id="btn-left" aria-label="Turn left">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"/></svg>
       </button>
-      <button class="padbtn" id="btn-down" aria-label="Back">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5l5-5"/></svg>
+      <button type="button" class="padbtn" id="btn-down" aria-label="Back">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5l5-5"/></svg>
       </button>
-      <button class="padbtn" id="btn-right" aria-label="Turn right">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5 12.5 10l-5 5"/></svg>
+      <button type="button" class="padbtn" id="btn-right" aria-label="Turn right">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5 12.5 10l-5 5"/></svg>
       </button>
-      <button class="padbtn" id="btn-chop" aria-label="Chop">🪓</button>
+      <button type="button" class="padbtn" id="btn-chop" aria-label="Chop"><span aria-hidden="true">🪓</span></button>
     </div>
   </div>
 
-  <div class="overlay" id="loading-overlay">
+  <div class="overlay is-loading" id="loading-overlay">
     <div class="overlay-card compact panel">
-      <div class="title-xl" style="font-size:clamp(22px,5vw,28px);">Loading</div>
-      <div id="loading-bar-track"><div id="loading-bar-fill"></div></div>
-      <div id="loading-progress-text">0 / 0 assets</div>
+      <div class="title-xl title-sm">Loading</div>
+      <div class="loading-bar" role="presentation"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
+      <div class="loading-count" id="loading-progress-text" aria-live="polite">0 / 0 assets</div>
     </div>
   </div>
 
   <div class="overlay hidden" id="start-overlay">
     <div class="overlay-card panel">
-      <div class="title-xl">Beat the Chill</div>
-      <div class="subtitle">After a grizzly shredded Jack's clothes, he must race the setting sun to survive the freezing night.</div>
+      <h2 class="title-xl">Beat the Chill</h2>
+      <p class="subtitle">After a grizzly shredded Jack's clothes, he must race the setting sun to survive the freezing night.</p>
       <ol class="steps">
         <li>Sprint across the curved earth.</li>
         <li>Swing your axe to chop down every last tree.</li>
         <li>Collect the fallen wood to use as fuel.</li>
       </ol>
-      <div class="subtitle">Only by gathering all the wood can he finally spark a blazing fire and survive the chill.</div>
+      <p class="subtitle">Only by gathering all the wood can he finally spark a blazing fire and survive the chill.</p>
       <div class="pause-keys">
         <div class="eyebrow">Controls</div>
         <b>W A S D</b> / Arrows: walk &amp; turn<br>
@@ -75,13 +87,13 @@
         <b>P</b> / <b>Esc</b>: pause<br>
         <b>R</b>: restart
       </div>
-      <button class="cta-btn" id="start-btn">Start</button>
+      <button type="button" class="cta-btn" id="start-btn">Start</button>
     </div>
   </div>
 
   <div class="overlay hidden" id="pause-overlay">
     <div class="overlay-card compact panel">
-      <div class="title-xl" style="font-size:clamp(26px,6vw,40px);">Paused</div>
+      <h2 class="title-xl title-md">Paused</h2>
       <div class="pause-keys">
         <div class="eyebrow">Controls</div>
         <b>W A S D</b> / Arrows: walk &amp; turn<br>
@@ -89,32 +101,23 @@
         <b>P</b> / <b>Esc</b>: pause<br>
         <b>R</b>: restart
       </div>
-      <button class="cta-btn" id="resume-btn">Resume</button>
-      <div class="credits-line" style="margin-top:20px;">Designed by Jerry Borunda</div>
+      <button type="button" class="cta-btn" id="resume-btn">Resume</button>
+      <div class="credits-line spaced">Designed by Jerry Borunda</div>
     </div>
   </div>
 
   <div id="win-bar" class="panel small-roots hidden">
     <div class="win-bar-text">
       <div class="eyebrow">All wood collected</div>
-      <div id="final-time">00:00.0</div>
+      <div id="final-time" class="final-time" aria-live="polite">00:00.0</div>
     </div>
-    <button class="cta-btn" id="restart-btn">Chop again</button>
+    <button type="button" class="cta-btn" id="restart-btn">Chop again</button>
   </div>
 
-  <div id="go-text">GO!</div>
-  <div id="pickup-layer"></div>
-</div>
+  <div id="go-text" class="go-text" aria-hidden="true">GO!</div>
+  <div id="pickup-layer" aria-hidden="true"></div>
+</main>
 
-<script src="assets/js/ornaments.js"></script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module" src="assets/js/game.js"></script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

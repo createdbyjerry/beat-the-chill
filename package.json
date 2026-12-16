@@ -1,16 +1,18 @@
 {
   "name": "beat-the-chill",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Beat the Chill — a Three.js game prototype and its design system, hosted on GitHub Pages.",
+  "description": "Three.js survival game prototype: race the sunset, chop trees and light a fire before midnight, plus its design system.",
   "type": "module",
+  "license": "MIT",
+  "author": "Jerry Borunda (https://www.createdbyjerry.com)",
+  "repository": "github:createdbyjerry/beat-the-chill",
+  "homepage": "https://createdbyjerry.github.io/beat-the-chill/",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "build:tokens": "node scripts/build-tokens.mjs",
-    "watch:tokens": "node scripts/build-tokens.mjs --watch",
-    "check:tokens": "node scripts/build-tokens.mjs --check",
-    "start": "npx --yes http-server . -p 8080 -c-1 -o"
-  },
-  "engines": {
-    "node": ">=18"
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "tokens:watch": "node scripts/build-tokens.mjs --watch"
   }
 }

@@ -1,132 +1,121 @@
 #!/usr/bin/env node
 /**
- * build-tokens.mjs
- * Converts tokens/tokens.json -> assets/css/tokens.css
+ * Design token compiler. Zero dependencies.
  *
- * Usage:
- *   node scripts/build-tokens.mjs           build once
- *   node scripts/build-tokens.mjs --watch   rebuild when tokens.json changes
- *   node scripts/build-tokens.mjs --check   exit 1 if tokens.css is out of date (for CI)
+ *   node scripts/build-tokens.mjs           write assets/css/tokens.css
+ *   node scripts/build-tokens.mjs --check   exit 1 if tokens.css is stale (CI runs this)
+ *   node scripts/build-tokens.mjs --watch   rebuild whenever tokens/tokens.json changes
  *
- * Token format (loosely follows the W3C Design Tokens draft):
- *   {
- *     "<group>": {
- *       "$description": "optional",
- *       "$type": "color | dimension | fontFamily | asset | ...",   (inherited by tokens)
- *       "$selector": ".some-class",                                 (optional, default ":root")
- *       "<token-name>": { "$value": "...", "$type": "...", "$description": "..." }
- *     }
- *   }
+ * Input: tokens/tokens.json
+ *   { "groups": [ { "id", "title", "tokens": { "<name>": { "value", "type", "description"? } } } ],
+ *     "media":  [ { "id", "query", "tokens": { "<name>": { "value" } } } ] }
  *
- * - Each token becomes `--<token-name>` (the group name is NOT prefixed, so names
- *   stay identical to the ones used throughout styles.css and the game).
- * - `{group.token}` references become `var(--token)`.
- * - `$type: "asset"` values are wrapped in url('...').
- * - Groups sharing a selector are merged into one CSS block.
+ * A "{name}" inside a value is a reference and compiles to var(--name). It works inside larger
+ * values, for example "rgba({c-ink-900-rgb}, 0.9)". The build fails on duplicate names, unknown
+ * references, self references and reference cycles, and on media overrides of unknown tokens.
  */
+import { readFileSync, writeFileSync, watch } from "node:fs";
+import { dirname, resolve, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { readFileSync, writeFileSync, watch } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const SRC = resolve(root, "tokens/tokens.json");
+const OUT = resolve(root, "assets/css/tokens.css");
+const HEADER = "/* GENERATED from tokens/tokens.json - do not edit */";
+const REF = /\{([a-z0-9-]+)\}/g;
+const NAME = /^[a-z][a-z0-9-]*$/;
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = resolve(ROOT, 'tokens/tokens.json');
-const OUT = resolve(ROOT, 'assets/css/tokens.css');
+function compile(source) {
+  const errors = [];
+  const tokens = new Map(); // name -> { value, group }
+  const groups = Array.isArray(source.groups) ? source.groups : [];
+  const media = Array.isArray(source.media) ? source.media : [];
+  if (!groups.length) errors.push('tokens.json needs a non-empty "groups" array');
 
-const args = new Set(process.argv.slice(2));
-
-function isToken(node) {
-  return node && typeof node === 'object' && '$value' in node;
-}
-
-function build() {
-  const tokens = JSON.parse(readFileSync(SRC, 'utf8'));
-
-  // Index every token so references can be validated.
-  const index = new Map();
-  for (const [group, body] of Object.entries(tokens)) {
-    if (group.startsWith('$')) continue;
-    for (const [name, tok] of Object.entries(body)) {
-      if (name.startsWith('$') || !isToken(tok)) continue;
-      index.set(`${group}.${name}`, name);
+  for (const g of groups) {
+    if (!g.id || !g.title) errors.push(`a group is missing its "id" or "title"`);
+    for (const [name, t] of Object.entries(g.tokens ?? {})) {
+      if (!NAME.test(name)) errors.push(`${name}: names are lowercase kebab-case`);
+      if (tokens.has(name)) errors.push(`${name} is defined in both "${tokens.get(name).group}" and "${g.id}"`);
+      if (typeof t?.value !== "string" || t.value === "") errors.push(`${name}: "value" must be a non-empty string`);
+      if (typeof t?.type !== "string") errors.push(`${name}: "type" is required`);
+      tokens.set(name, { value: String(t?.value ?? ""), group: g.id });
     }
   }
 
-  const resolveValue = (raw, type, path) => {
-    let value = String(raw).replace(/\{([^}]+)\}/g, (_, ref) => {
-      if (!index.has(ref)) throw new Error(`Unknown token reference {${ref}} in ${path}`);
-      return `var(--${index.get(ref)})`;
-    });
-    if (type === 'asset' && !value.startsWith('url(') && !value.startsWith('var(')) {
-      value = `url('${value}')`;
+  const refsOf = (value) => [...value.matchAll(REF)].map((m) => m[1]);
+  const checkRefs = (name, value) => {
+    for (const r of refsOf(value)) {
+      if (r === name) errors.push(`${name} refers to itself`);
+      else if (!tokens.has(r)) errors.push(`${name} refers to {${r}}, which doesn't exist`);
     }
-    return value;
   };
+  for (const [name, t] of tokens) checkRefs(name, t.value);
 
-  // selector -> array of lines
-  const blocks = new Map();
-  const seen = new Map(); // `${selector}|${name}` -> path, to catch duplicates
+  // Cycles: depth-first walk over references
+  const state = new Map(); // name -> "visiting" | "done"
+  const visit = (name, path) => {
+    if (state.get(name) === "done" || !tokens.has(name)) return;
+    if (state.get(name) === "visiting") { errors.push(`reference cycle: ${[...path, name].join(" -> ")}`); return; }
+    state.set(name, "visiting");
+    for (const r of refsOf(tokens.get(name).value)) if (r !== name) visit(r, [...path, name]);
+    state.set(name, "done");
+  };
+  for (const name of tokens.keys()) visit(name, []);
 
-  for (const [group, body] of Object.entries(tokens)) {
-    if (group.startsWith('$')) continue;
-    const selector = body.$selector || ':root';
-    const groupType = body.$type;
-    if (!blocks.has(selector)) blocks.set(selector, []);
-    const lines = blocks.get(selector);
-
-    lines.push(`  /* ${group}${body.$description ? ' — ' + body.$description : ''} */`);
-    for (const [name, tok] of Object.entries(body)) {
-      if (name.startsWith('$') || !isToken(tok)) continue;
-      const path = `${group}.${name}`;
-      const key = `${selector}|${name}`;
-      if (seen.has(key)) {
-        throw new Error(`Duplicate variable --${name} in "${selector}" (${seen.get(key)} and ${path})`);
-      }
-      seen.set(key, path);
-      const value = resolveValue(tok.$value, tok.$type || groupType, path);
-      lines.push(`  --${name}: ${value};`);
+  for (const m of media) {
+    if (!m.id || !m.query) errors.push(`a media block is missing its "id" or "query"`);
+    for (const [name, t] of Object.entries(m.tokens ?? {})) {
+      if (!tokens.has(name)) errors.push(`media "${m.id}" overrides ${name}, which doesn't exist`);
+      if (typeof t?.value !== "string" || t.value === "") errors.push(`media "${m.id}" ${name}: "value" must be a non-empty string`);
+      else checkRefs(name, t.value);
     }
-    lines.push('');
   }
 
-  let css =
-    '/*\n' +
-    ' * GENERATED FILE — do not edit by hand.\n' +
-    ' * Source: tokens/tokens.json\n' +
-    ' * Rebuild: npm run build:tokens\n' +
-    ' */\n\n';
+  if (errors.length) return { errors };
 
-  for (const [selector, lines] of blocks) {
-    while (lines.length && lines[lines.length - 1] === '') lines.pop();
-    css += `${selector} {\n${lines.join('\n')}\n}\n\n`;
+  const css = (value) => value.replace(REF, (_, r) => `var(--${r})`);
+  const comment = (text) => (text ? ` /* ${String(text).replace(/\*\//g, "")} */` : "");
+  let out = `${HEADER}\n\n:root {\n`;
+  groups.forEach((g, i) => {
+    out += `${i ? "\n" : ""}  /* ${g.title} */\n`;
+    for (const [name, t] of Object.entries(g.tokens)) out += `  --${name}: ${css(t.value)};${comment(t.description)}\n`;
+  });
+  out += "}\n";
+  for (const m of media) {
+    out += `\n/* ${m.id} */\n@media ${m.query} {\n  :root {\n`;
+    for (const [name, t] of Object.entries(m.tokens ?? {})) out += `    --${name}: ${css(t.value)};\n`;
+    out += "  }\n}\n";
   }
-  return css.trimEnd() + '\n';
+  return { css: out, count: tokens.size };
 }
 
-function write() {
-  try {
-    const css = build();
-    writeFileSync(OUT, css);
-    console.log(`✓ tokens.css written (${css.length} bytes)`);
-  } catch (err) {
-    console.error(`✗ ${err.message}`);
-    if (!args.has('--watch')) process.exit(1);
+function run(mode) {
+  let source;
+  try { source = JSON.parse(readFileSync(SRC, "utf8")); }
+  catch (e) { console.error(`Can't read ${relative(root, SRC)}: ${e.message}`); return false; }
+  const { css, count, errors } = compile(source);
+  if (errors) { console.error("Token errors:\n  " + errors.join("\n  ")); return false; }
+  const rel = relative(root, OUT);
+  if (mode === "--check") {
+    let current = null;
+    try { current = readFileSync(OUT, "utf8"); } catch { /* missing counts as stale */ }
+    if (current !== css) { console.error(`${rel} is stale. Run \`npm run tokens:build\` and commit the result.`); return false; }
+    process.stdout.write(`${rel} is up to date (${count} tokens).\n`);
+    return true;
   }
+  writeFileSync(OUT, css);
+  process.stdout.write(`Built ${count} tokens -> ${rel}\n`);
+  return true;
 }
 
-if (args.has('--check')) {
-  let current = '';
-  try { current = readFileSync(OUT, 'utf8'); } catch {}
-  if (build() !== current) {
-    console.error('✗ assets/css/tokens.css is out of date. Run `npm run build:tokens` and commit the result.');
-    process.exit(1);
-  }
-  console.log('✓ tokens.css is up to date');
-} else {
-  write();
-  if (args.has('--watch')) {
-    console.log('Watching tokens/tokens.json…');
-    let t;
-    watch(SRC, () => { clearTimeout(t); t = setTimeout(write, 50); });
-  }
+const mode = process.argv[2];
+if (mode && !["--check", "--watch"].includes(mode)) { console.error(`Unknown option ${mode}. Use --check or --watch.`); process.exit(2); }
+const ok = run(mode);
+if (mode === "--watch") {
+  process.stdout.write(`Watching ${relative(root, SRC)}. Press Ctrl+C to stop.\n`);
+  let timer;
+  watch(SRC, () => { clearTimeout(timer); timer = setTimeout(() => run(), 100); });
+} else if (!ok) {
+  process.exit(1);
 }

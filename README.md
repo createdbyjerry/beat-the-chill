@@ -1,159 +1,101 @@
 # Beat the Chill
 
-After a grizzly shredded Jack's clothes, he must race the setting sun to survive the freezing night. Sprint across a tiny curved world, chop down every tree, and gather the wood to light a fire before midnight.
+A Three.js survival game prototype: race the setting sun across a tiny curved world, chop every tree and light a fire before midnight, plus the design system behind its UI.
 
-A browser game prototype built with [Three.js](https://threejs.org/), plus the design system behind its UI.
+[![CI](https://github.com/createdbyjerry/beat-the-chill/actions/workflows/ci.yml/badge.svg)](https://github.com/createdbyjerry/beat-the-chill/actions/workflows/ci.yml)
+[![Pages](https://github.com/createdbyjerry/beat-the-chill/actions/workflows/pages.yml/badge.svg)](https://createdbyjerry.github.io/beat-the-chill/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-| | Link |
-|---|---|
-| Play the game | `https://<your-username>.github.io/<repo-name>/` |
-| Design system | `https://<your-username>.github.io/<repo-name>/design-system.html` |
+![Beat the Chill screenshot](docs/screenshot.png)
 
-> Replace the placeholders above once GitHub Pages is enabled (see [Deploying](#deploying-to-github-pages)).
+**Live demo:** https://createdbyjerry.github.io/beat-the-chill/
+**Design system:** https://createdbyjerry.github.io/beat-the-chill/design-system/
 
----
+## Features
+- **Race the sunset.** The sky, fog and stars blend from dusk to midnight over 70 seconds while a timer runs. After a grizzly shredded Jack's clothes, the clock is the enemy.
+- **Chop and collect.** Walk Jack around a tiny planet, line up with a tree until it glows, and swing: the tree drops as wood and the counter ticks up. Gather all 14 to light the campfire.
+- **A finish worth watching.** The last log lights the fire, the camera orbits the campfire, and you can drag to look around before choosing **Chop again**.
+- **Keyboard and touch.** `W A S D` or the arrows to walk and turn, `Space` to chop, `P` or `Esc` to pause, `R` to restart. On narrow screens and touch devices an on-screen pad appears.
+- **Calm mode.** With *reduce motion* turned on, the camera cuts instead of sweeping and the +1 pickups fade in place.
+- **Living design system.** `/design-system/` renders every token straight from `tokens/tokens.json` and shows each component with the game's own classes.
 
-## Controls
+## Quick start
+    git clone https://github.com/createdbyjerry/beat-the-chill.git
+    cd beat-the-chill
+    npm start        # http://localhost:8080
 
-| Action | Keyboard | Touch |
-|---|---|---|
-| Walk forward / back | `W` `S` or `↑` `↓` | ▲ ▼ |
-| Turn left / right | `A` `D` or `←` `→` | ◀ ▶ |
-| Chop | `Space` | 🪓 |
-| Pause | `P` or `Esc` | ❚❚ |
-| Restart | `R` | — |
-
-The touch pad appears automatically on screens narrower than 860px or on touch devices. After you collect all the wood, drag to orbit the camera around the campfire.
-
----
-
-## Project structure
-
-```
-.
-├── index.html                  # The game
-├── design-system.html          # Living style guide (tokens + components)
-├── tokens/
-│   └── tokens.json             # ⭐ Source of truth for all design tokens
-├── scripts/
-│   └── build-tokens.mjs        # tokens.json → assets/css/tokens.css
-├── assets/
-│   ├── css/
-│   │   ├── tokens.css          # GENERATED — do not edit by hand
-│   │   ├── styles.css          # Game components & layout (uses tokens only)
-│   │   └── design-system.css   # Design-system page layout
-│   ├── js/
-│   │   ├── game.js             # Three.js game module
-│   │   ├── ornaments.js        # Adds root corner ornaments to every .panel
-│   │   └── design-system.js    # Renders swatches from tokens.json
-│   ├── models/               # .glb models (character anims, tree, wood, fire)
-│   └── img/
-│       ├── beat-the-chill-cornerImg.png       # Panel corner root
-│       └── beat-the-chill-cornerImg-bttn.png  # CTA hover curl
-├── .github/workflows/
-│   └── tokens-check.yml        # CI: fails if tokens.css is stale
-├── .nojekyll                   # Serve files as-is on GitHub Pages
-└── package.json                # Token + dev-server scripts (no dependencies)
-```
-
-### External assets
-
-- **3D models** (`.glb` character animations, tree, wood, fire) live in `assets/models/` and are served by GitHub Pages alongside the game. `ASSET_BASE` near the top of `assets/js/game.js` points there.
-- **Three.js r160** loads from jsDelivr through the import map in `index.html`.
-- **Inter** loads from Google Fonts.
-
-The two UI images now live in `assets/img/` instead of the Webflow CDN.
-
----
+Open `/` for the game and `/design-system/` for the design system. Use a server rather than opening the files directly: browsers block ES modules and the token fetch on `file://`.
 
 ## Design tokens
+Edit `tokens/tokens.json`, run `npm run tokens:build`, commit both files.
+CI fails if `tokens.css` is stale. `npm run tokens:watch` rebuilds on every save.
 
-All colors, fonts, ornament sizes, and UI images are defined once in **`tokens/tokens.json`** and compiled into CSS custom properties in **`assets/css/tokens.css`**. Component styles in `styles.css` only reference `var(--…)`, never raw values.
+220 tokens in ten groups: palette (`c-`), semantic colours (`color-`), 3D scene (`scene-`), typography (`font-`, `fs-`, `lh-`, `ls-`), spacing (`space-`), radius (`radius-`), shadow and effects (`shadow-`, `glow-`, `blur-`), layout (`z-`, `bp-`, `size-`), motion (`motion-`) and images (`image-`). `{name}` references compile to `var(--name)`. `space-N` is N pixels. Three media blocks raise the HUD above the touch pad on touch screens, tighten the overlay cards below 520px and zero the UI durations for `prefers-reduced-motion`.
 
-### Editing tokens
+The 3D scene can't use CSS directly, so `assets/js/main.js` reads the `scene-` tokens at start-up with `getComputedStyle`, each with a fallback. That covers the seven-stop dusk and midnight skies, the fog, the lights, the slash and highlight effects and the placeholder models.
 
-1. Edit `tokens/tokens.json`.
-2. Run the build:
-   ```bash
-   npm run build:tokens
-   ```
-3. Commit **both** `tokens.json` and the regenerated `tokens.css`.
-
-While iterating, `npm run watch:tokens` rebuilds on every save. The build script uses only Node built-ins, so there's no `npm install` step. Node 18 or newer is required.
-
-### Format
-
-```jsonc
-{
-  "color": {                                   // group (becomes a comment in the CSS)
-    "$type": "color",                          // inherited by every token in the group
-    "primary": {
-      "$value": "#9C663E",
-      "$description": "Bark brown."            // optional, shown on the design-system page
-    }
-  },
-  "semantic": {
-    "text-hi": { "$value": "{color.primary-20}" }   // reference → var(--primary-20)
-  },
-  "ornament-small": {
-    "$selector": ".panel.small-roots",         // emit this group under a custom selector
-    "root-w": { "$value": "44px" }
-  }
-}
+## Project structure
+```
+beat-the-chill/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                CI: npm run tokens:check on pushes to main and pull requests
+│       └── pages.yml             Deploys main to GitHub Pages
+├── assets/
+│   ├── css/
+│   │   ├── tokens.css            Generated from tokens/tokens.json. Don't edit
+│   │   ├── base.css              Reset, page defaults, type
+│   │   ├── components.css        Panels, buttons, touch pad, overlays, HUD text, feedback
+│   │   ├── app.css               Game layout: full-screen canvas, HUD, touch pad, win bar
+│   │   └── design-system.css     Design system page layout
+│   ├── images/
+│   │   ├── corner-button.png     Corner curl on the CTA's hover, focus and press
+│   │   ├── corner-panel.png      Root ornament on every panel corner
+│   │   └── favicon.svg
+│   ├── js/
+│   │   ├── main.js               Game entry: Three.js scene, input, game loop
+│   │   ├── ornaments.js          Adds the root ornaments to every .panel
+│   │   └── design-system.js      Design system entry: renders tokens from tokens/tokens.json
+│   └── models/
+│       ├── chop.glb              Jack: chop animation
+│       ├── fire.glb              Campfire
+│       ├── idle.glb              Jack: idle animation
+│       ├── jumping.glb           Jack: jump animation
+│       ├── running-back.glb      Jack: run backwards animation
+│       ├── running.glb           Jack: run animation
+│       ├── sitting.glb           Jack: sitting by the fire
+│       ├── tree.glb              Tree
+│       └── wood.glb              Log
+├── design-system/
+│   └── index.html                The design system
+├── docs/
+│   ├── og-image.png              Link preview, 1200×630
+│   └── screenshot.png            README screenshot, 1600×900
+├── scripts/
+│   └── build-tokens.mjs          Token compiler (--check, --watch), zero dependencies
+├── tokens/
+│   └── tokens.json               Design tokens: the single source of truth
+├── .editorconfig
+├── .gitignore
+├── .nojekyll
+├── .nvmrc
+├── CHANGELOG.md
+├── LICENSE
+├── README.md
+├── index.html                    The game
+└── package.json
 ```
 
-Build rules:
+## Deploy
+Pushing to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
 
-| Rule | Example |
-|---|---|
-| The token key is the CSS variable name; the group isn't prefixed. | `color.primary` → `--primary` |
-| `{group.token}` references compile to `var()`. | `{color.bg}` → `var(--bg)` |
-| `$type: "asset"` values are wrapped in `url()`. Paths are relative to `assets/css/`. | `../img/x.png` → `url('../img/x.png')` |
-| Groups go in `:root` unless `$selector` is set. | `.panel.hud-roots { --root-w: 34px; … }` |
-| Duplicate names within a selector and unknown references fail the build. | |
-
-### Token groups
-
-| Group | What it holds |
-|---|---|
-| `color` | Primitive palette: bark browns (`primary`), pine greens (`secondary`), parchment (`bg`), neutrals (`contrast`), and the night `scene-bg`. |
-| `semantic` | Role aliases: `text-hi`, `text-lo`, `panel-bg`, `panel-line`, `scrim`. Prefer these in components. |
-| `typography` | `font-sans` stack. |
-| `asset` | `root-img` (panel corners) and `curl-img` (CTA hover curl). |
-| `ornament`, `ornament-small`, `ornament-hud` | Corner root size and offset for each panel variant. |
-
-### CI check
-
-`.github/workflows/tokens-check.yml` runs `npm run check:tokens` on pushes and pull requests that touch tokens. It fails if `tokens.css` doesn't match what `tokens.json` would generate, which catches a forgotten rebuild.
-
----
-
-## Running locally
-
-The game uses ES modules and the design-system page fetches `tokens.json`, so open them through a local server instead of double-clicking the HTML file:
-
-```bash
-npm start            # http-server on http://localhost:8080
-# or
-python3 -m http.server 8080
-```
-
-Then open `http://localhost:8080/` for the game or `http://localhost:8080/design-system.html` for the design system.
-
----
-
-## Deploying to GitHub Pages
-
-1. Push this repo to GitHub with everything at the repository root.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to *Deploy from a branch*.
-4. Choose branch **`main`** and folder **`/ (root)`**, then **Save**.
-5. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
-
-There's no build step on deploy. `tokens.css` is committed, so Pages serves the files exactly as they are in the repo. All paths are relative, so the site works under the `/<repo-name>/` subpath without changes.
-
----
+## Tech stack
+Plain HTML, CSS and JavaScript (ES modules, no framework, no bundler). [Three.js](https://threejs.org/) 0.187.0 through an importmap from jsDelivr, with GLTFLoader from `three/addons/`. Characters and props are glTF binaries (`.glb`) with baked animation clips. Node 24 (see `.nvmrc`) only to build tokens and run the local server.
 
 ## Credits
+- [Three.js](https://threejs.org/) (MIT), served by [jsDelivr](https://www.jsdelivr.com/).
+- [Inter](https://fonts.google.com/specimen/Inter) (SIL Open Font License) from Google Fonts.
+- Game design, art, 3D models and animation: Jerry Borunda.
 
-Designed by **Jerry Borunda**.
+## License
+Code: [MIT](LICENSE). Art, 3D models and images: © Jerry Borunda, all rights reserved.

@@ -1,61 +1,273 @@
-/*
- * GENERATED FILE — do not edit by hand.
- * Source: tokens/tokens.json
- * Rebuild: npm run build:tokens
- */
+/* GENERATED from tokens/tokens.json - do not edit */
 
 :root {
-  /* color — Primitive palette. Numbered suffixes are tints/shades of the base hue. */
-  --primary: #9C663E;
-  --primary-20: #5C3A21;
-  --primary-50: #D49A6A;
-  --primary-75: #F6D3B5;
-  --secondary: #6F9B69;
-  --secondary-20: #365A30;
-  --secondary-50: #A7C4A5;
-  --secondary-75: #DAEAD9;
-  --bg: #E4DDC3;
-  --bg-tint-15: #9E9175;
-  --bg-tint-50: #F7F4EB;
-  --contrast: #000000;
-  --contrast-5: #625050;
-  --contrast-10: #A4968C;
-  --contrast-20: #E6E3E3;
-  --scene-bg: #05060f;
+  /* Palette (raw values) */
+  --c-bark-100: #F6D3B5; /* Ember glow. */
+  --c-bark-300: #D49A6A; /* Warm spark. */
+  --c-bark-300-rgb: 212, 154, 106; /* c-bark-300 as an rgb list, for glows. */
+  --c-bark-500: #9C663E; /* Bark brown. */
+  --c-bark-800: #5C3A21; /* Deep bark. */
+  --c-bark-800-rgb: 92, 58, 33; /* c-bark-800 as an rgb list, for the scrim. */
+  --c-pine-100: #DAEAD9; /* Pale pine. */
+  --c-pine-500: #6F9B69; /* Pine green. */
+  --c-pine-800: #365A30; /* Deep pine. */
+  --c-parchment-50: #F7F4EB; /* Light parchment. */
+  --c-parchment-200: #E4DDC3; /* Parchment. */
+  --c-parchment-500: #9E9175; /* Parchment shadow. */
+  --c-ink-400: #A4968C; /* Soft ink. */
+  --c-ink-700: #625050; /* Ink. */
+  --c-night-950: #05060f; /* Midnight. */
+  --c-night-800: #1c2150; /* Night blue. */
+  --c-dusk-600: #4a3468; /* Dusk violet. */
 
-  /* semantic — Role-based aliases. Components should use these rather than primitives where a role exists. */
-  --text-hi: var(--primary-20);
-  --text-lo: var(--contrast-5);
-  --panel-bg: var(--bg);
-  --panel-line: var(--bg-tint-15);
-  --scrim: rgba(92, 58, 33, 0.55);
+  /* Semantic colors (use these in components) */
+  --color-page-bg: var(--c-night-950); /* Page behind the WebGL canvas; matches the midnight fog. */
+  --color-text-hi: var(--c-bark-800); /* High-emphasis text. */
+  --color-text-lo: var(--c-ink-700); /* Low-emphasis text and labels. */
+  --color-text-muted: var(--c-ink-400); /* Captions on the night background. */
+  --color-text-night: var(--c-bark-100); /* Headings on the night background. */
+  --color-total: var(--c-bark-500); /* Wood counter, final time, list markers. */
+  --color-panel-bg: var(--c-parchment-200); /* Panel and button fill. */
+  --color-panel-line: var(--c-parchment-500); /* Panel and button stroke. */
+  --color-inset-bg: var(--c-parchment-50); /* Inset boxes and the loading track. */
+  --color-scrim: rgba(var(--c-bark-800-rgb), 0.55); /* Overlay backdrop, deep bark at 55%. */
+  --color-loading-bg: var(--c-bark-800); /* Loading screen. */
+  --color-control-bg: var(--c-pine-500); /* Touch pad button fill. */
+  --color-control-line: var(--c-pine-800); /* Touch pad stroke and hover ring. */
+  --color-control-icon: var(--c-pine-100); /* Touch pad icon. */
+  --color-pressed: var(--c-bark-800); /* Pressed touch pad ring and icon. */
+  --color-cta-active: var(--c-pine-500); /* Pressed CTA stroke and label. */
+  --color-progress: var(--c-pine-500); /* Loading bar fill. */
+  --color-ember: var(--c-bark-100); /* GO! and +1 text. */
+  --color-ember-glow: rgba(var(--c-bark-300-rgb), 0.8); /* Glow behind GO! */
+  --color-ember-glow-strong: rgba(var(--c-bark-300-rgb), 0.9); /* Glow behind +1. */
+  --color-spark: var(--c-bark-300); /* Sparkle edge and focus ring on swatches. */
+  --color-spark-core: var(--c-parchment-50); /* Sparkle centre. */
+  --color-night-mid: var(--c-night-800); /* Night gradient middle and border. */
+  --color-night-low: var(--c-dusk-600); /* Night gradient horizon. */
 
-  /* typography — Inter is loaded from Google Fonts in each HTML page. */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Scene (3D) */
+  --scene-fog-dusk: #241a33; /* Fog colour at the start of a run. */
+  --scene-fog-midnight: var(--c-night-950); /* Fog colour at midnight. */
+  --scene-sky-dusk-1: #0a0f2c; /* Sky gradient stop 1 of 7 at dusk (top to bottom). */
+  --scene-sky-dusk-2: var(--c-night-800); /* Sky gradient stop 2 of 7 at dusk (top to bottom). */
+  --scene-sky-dusk-3: var(--c-dusk-600); /* Sky gradient stop 3 of 7 at dusk (top to bottom). */
+  --scene-sky-dusk-4: #8a5a72; /* Sky gradient stop 4 of 7 at dusk (top to bottom). */
+  --scene-sky-dusk-5: #c98663; /* Sky gradient stop 5 of 7 at dusk (top to bottom). */
+  --scene-sky-dusk-6: #2c2038; /* Sky gradient stop 6 of 7 at dusk (top to bottom). */
+  --scene-sky-dusk-7: var(--c-night-950); /* Sky gradient stop 7 of 7 at dusk (top to bottom). */
+  --scene-sky-midnight-1: #03040d; /* Sky gradient stop 1 of 7 at midnight. */
+  --scene-sky-midnight-2: #05081a; /* Sky gradient stop 2 of 7 at midnight. */
+  --scene-sky-midnight-3: #070a22; /* Sky gradient stop 3 of 7 at midnight. */
+  --scene-sky-midnight-4: #080b26; /* Sky gradient stop 4 of 7 at midnight. */
+  --scene-sky-midnight-5: #080b26; /* Sky gradient stop 5 of 7 at midnight. */
+  --scene-sky-midnight-6: #04050f; /* Sky gradient stop 6 of 7 at midnight. */
+  --scene-sky-midnight-7: #020207; /* Sky gradient stop 7 of 7 at midnight. */
+  --scene-moon: #e8eeff; /* Moon disc. */
+  --scene-moon-rgb: 232, 238, 255; /* scene-moon as an rgb list, for the halo centre. */
+  --scene-halo-rgb: 214, 224, 255; /* Moon halo edge, as an rgb list. */
+  --scene-moonlight: #cfe0ff; /* Directional moonlight and stars. */
+  --scene-ambient: #3d4a78; /* Ambient light. */
+  --scene-hemi-sky: #3a4a7a; /* Hemisphere light, sky side. */
+  --scene-hemi-ground: #05060a; /* Hemisphere light, ground side. */
+  --scene-orb: #4a8f5c; /* The tiny world and its glow. */
+  --scene-slash: #fff4c2; /* Axe slash arc. */
+  --scene-highlight: #fff27a; /* Outline on the tree in chop range. */
+  --scene-fire-light: #ff8a44; /* Campfire light. */
+  --scene-skin: #c98b4a; /* Placeholder character skin. */
+  --scene-shirt: #3d5a3f; /* Placeholder character shirt. */
+  --scene-beard: #3b2a1e; /* Placeholder beard and belt. */
+  --scene-wood-dark: #6b4a2f; /* Placeholder axe handle and trunk. */
+  --scene-axe-head: #b7bfc9; /* Placeholder axe head. */
+  --scene-leaf: #3f7d3a; /* Placeholder tree canopy. */
+  --scene-log: #8a5a34; /* Placeholder log. */
+  --scene-log-end: #d9b98a; /* Placeholder log end grain. */
+  --scene-fire-log: #5a3d24; /* Placeholder campfire logs. */
+  --scene-flame: #ff8a2b; /* Placeholder flame. */
+  --scene-flame-emissive: #ff5500; /* Placeholder flame glow. */
 
-  /* asset — Image tokens. Paths are relative to assets/css/ (where tokens.css lives) and are wrapped in url() on build. */
-  --root-img: url('../img/beat-the-chill-cornerImg.png');
-  --curl-img: url('../img/beat-the-chill-cornerImg-bttn.png');
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; /* Inter from Google Fonts, the only UI family. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* Code on the design system page. */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500; /* Eyebrows and CTA labels. */
+  --font-weight-semibold: 600; /* Key names. */
+  --font-weight-bold: 700; /* Numbers. */
+  --font-weight-heavy: 800; /* Titles, GO! and +1. */
+  --fs-code: 0.88em; /* Inline code */
+  --fs-caption: 12px; /* Eyebrow and caption */
+  --fs-small: 13px; /* Controls list and loading count */
+  --fs-lede: 14px; /* Design system lede */
+  --fs-body: 15px; /* Steps and CTA label */
+  --fs-subtitle: 16px; /* Story subtitle */
+  --fs-final: 17px; /* Final time 01:42.6 */
+  --fs-count: 20px; /* Wood count 9 / 14 */
+  --fs-icon: 20px; /* Touch pad emoji */
+  --fs-h2: 22px; /* Design system heading */
+  --fs-timer: 24px; /* Timer 01:23.4 */
+  --fs-plus: 26px; /* +1 */
+  --fs-title-sm: clamp(22px, 5vw, 28px); /* Loading */
+  --fs-title-md: clamp(26px, 6vw, 40px); /* Paused */
+  --fs-title: clamp(30px, 6vw, 52px); /* Beat the Chill */
+  --fs-go-static: 72px; /* GO! */
+  --fs-go: clamp(56px, 14vw, 140px); /* GO! */
+  --lh-none: 1; /* GO! preview. */
+  --lh-title: 1.05; /* Titles. */
+  --lh-num: 1.15; /* HUD numbers. */
+  --lh-snug: 1.4; /* Swatch descriptions. */
+  --lh-body: 1.55; /* Body copy. */
+  --lh-loose: 1.6; /* Controls list. */
+  --ls-title: -0.02em; /* Titles. */
+  --ls-tight: -0.01em; /* GO! and headings. */
+  --ls-none: 0; /* CTA label. */
+  --ls-eyebrow: 0.01em; /* Eyebrows. */
 
-  /* ornament — Default panel corner ornament size and offset (large panels, overlays). */
-  --root-w: 66px;
-  --root-h: 62px;
-  --root-x: -21px;
-  --root-y: -12px;
+  /* Spacing */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-28: 28px;
+  --space-30: 30px;
+  --space-32: 32px;
+  --space-34: 34px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-44: 44px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-hud-bottom: var(--space-26); /* HUD distance from the bottom edge; rises above the touch pad on touch screens. */
+  --space-hud-side: var(--space-28); /* HUD distance from the side edges. */
+  --space-card-top: var(--space-40); /* Overlay card padding, top. */
+  --space-card-x: var(--space-44); /* Overlay card padding, sides. */
+  --space-card-bottom: var(--space-36); /* Overlay card padding, bottom. */
+  --space-win-gap: var(--space-24); /* Gap inside the win bar. */
+  --space-win-y: var(--space-14); /* Win bar padding, top and bottom. */
+  --space-win-x: var(--space-26); /* Win bar padding, left. */
+  --space-win-right: var(--space-22); /* Win bar padding, right. */
+
+  /* Radius */
+  --radius-xs: 1px; /* Loading track. */
+  --radius-sm: 2px; /* Panels, pad buttons, inset boxes. */
+  --radius-md: 3px; /* CTA at rest. */
+  --radius-curl: 12px; /* CTA top-left corner on hover, focus and press. */
+
+  /* Shadow and effects */
+  --glow-go: 0 0 40px var(--color-ember-glow), 0 4px 0 var(--color-text-hi); /* GO! text glow and drop. */
+  --glow-plus: 0 0 14px var(--color-ember-glow-strong), 0 2px 0 var(--color-text-hi); /* +1 text glow and drop. */
+  --shadow-ring-control: 0 0 0 3px var(--color-control-line); /* Touch pad hover and focus ring. */
+  --shadow-ring-pressed: 0 0 0 3px var(--color-pressed); /* Touch pad pressed ring. */
+  --shadow-ring-swatch: 0 0 0 3px var(--color-spark); /* Swatch hover and focus ring. */
+  --blur-scrim: 3px; /* Backdrop blur behind overlays. */
+
+  /* Layout */
+  --z-ornament: 1; /* Panel corner roots. */
+  --z-hud: 5; /* Timer and wood counter. */
+  --z-controls: 6; /* Touch pad. */
+  --z-pickups: 8; /* +1 popups. */
+  --z-go: 15; /* GO! countdown. */
+  --z-overlay: 20; /* Overlays and the win bar. */
+  --bp-touch: 860px; /* Touch pad appears below this width or on coarse pointers (reference only: media queries can't read variables). */
+  --bp-ds: 640px; /* Design system page stacks below this width (reference only). */
+  --bp-small: 520px; /* Overlay cards tighten below this width (reference only). */
+  --size-stroke: 1px; /* Default stroke. */
+  --size-stroke-bold: 4px; /* CTA stroke on hover, focus and press. */
+  --size-pad: 52px; /* Touch pad button. */
+  --size-pad-icon: 20px; /* Touch pad icon. */
+  --size-controls-h: 170px; /* Touch pad strip height. */
+  --size-hud-raised: 176px; /* HUD bottom offset above the touch pad. */
+  --size-curl: 16px; /* CTA corner curl. */
+  --size-cta-min: 124px; /* CTA minimum width. */
+  --size-card: 520px; /* Overlay card max width. */
+  --size-card-compact: 340px; /* Compact overlay card max width. */
+  --size-subtitle: 420px; /* Subtitle max width. */
+  --size-steps: 400px; /* Steps list max width. */
+  --size-bar-w: 260px; /* Loading bar width. */
+  --size-bar-h: 8px; /* Loading bar height. */
+  --size-sparkle: 10px; /* Large sparkle. */
+  --size-sparkle-md: 7px; /* Medium sparkle. */
+  --size-sparkle-sm: 6px; /* Small sparkle. */
+  --size-sparkle-1-x: -20px;
+  --size-sparkle-1-y: -10px;
+  --size-sparkle-2-x: 22px;
+  --size-sparkle-2-y: -6px;
+  --size-sparkle-3-x: -8px;
+  --size-sparkle-3-y: 12px;
+  --size-rise-1: -8px; /* +1 rise, first beat. */
+  --size-rise-2: -16px; /* +1 rise, second beat. */
+  --size-rise-3: -78px; /* +1 rise, end. */
+  --size-root-w: 66px; /* Panel corner root width. */
+  --size-root-h: 62px; /* Panel corner root height. */
+  --size-root-x: -21px; /* Panel corner root horizontal offset. */
+  --size-root-y: -12px; /* Panel corner root vertical offset. */
+  --size-root-small-w: 44px; /* Small root (.small-roots) width. */
+  --size-root-small-h: 41px;
+  --size-root-small-x: -14px;
+  --size-root-small-y: -8px;
+  --size-root-hud-w: 34px; /* HUD root (.hud-roots) width. */
+  --size-root-hud-h: 32px;
+  --size-root-hud-x: -11px;
+  --size-root-hud-y: -7px;
+  --size-page: 1040px; /* Design system page max width. */
+  --size-lede: 62ch; /* Design system lede max width. */
+  --size-ds-intro: 520px; /* Design system intro max width. */
+  --size-ds-swatch: 140px; /* Swatch minimum width. */
+  --size-ds-chip: 72px; /* Swatch chip height. */
+  --size-ds-label: 180px; /* Type specimen label column. */
+
+  /* Motion */
+  --motion-fast: 0.08s; /* Pad and swatch rings. */
+  --motion-toast: 0.15s; /* Copy toast. */
+  --motion-base: 0.2s; /* Loading bar and GO! fade. */
+  --motion-pop: 0.3s; /* GO! scale. */
+  --motion-pickup: 1.15s; /* +1 float and sparkles. */
+  --motion-ease: ease;
+  --motion-ease-out: ease-out;
+  --motion-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* Overshoot for GO! */
+  --motion-ease-float: cubic-bezier(0.16, 0.84, 0.44, 1); /* +1 float. */
+  --motion-sparkle-2: 0.08s; /* Second sparkle delay. */
+  --motion-sparkle-3: 0.16s; /* Third sparkle delay. */
+
+  /* Images */
+  --image-corner-panel: url('../images/corner-panel.png'); /* Root corner ornament on every panel. */
+  --image-corner-button: url('../images/corner-button.png'); /* Corner curl on the CTA's hover, focus and press. */
 }
 
-.panel.small-roots {
-  /* ornament-small — Small ornament variant, e.g. the win bar. */
-  --root-w: 44px;
-  --root-h: 41px;
-  --root-x: -14px;
-  --root-y: -8px;
+/* touch */
+@media (max-width: 860px), (pointer: coarse) {
+  :root {
+    --space-hud-bottom: var(--size-hud-raised);
+  }
 }
 
-.panel.hud-roots {
-  /* ornament-hud — HUD ornament variant for the timer and wood counter. */
-  --root-w: 34px;
-  --root-h: 32px;
-  --root-x: -11px;
-  --root-y: -7px;
+/* small */
+@media (max-width: 520px) {
+  :root {
+    --space-card-top: var(--space-32);
+    --space-card-x: var(--space-26);
+    --space-card-bottom: var(--space-28);
+    --space-win-gap: var(--space-16);
+    --space-win-x: var(--space-18);
+    --space-win-y: var(--space-12);
+    --space-win-right: var(--space-14);
+  }
+}
+
+/* reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0s;
+    --motion-toast: 0s;
+    --motion-base: 0s;
+    --motion-pop: 0s;
+  }
 }

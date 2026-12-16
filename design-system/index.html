@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System | Beat the Chill</title>
+  <meta name="description" content="The design tokens and components behind Beat the Chill, rendered live from tokens/tokens.json.">
+  <meta name="theme-color" content="#05060f">
+  <meta property="og:title" content="Design System | Beat the Chill">
+  <meta property="og:description" content="The design tokens and components behind Beat the Chill, rendered live from tokens/tokens.json.">
+  <meta property="og:image" content="https://createdbyjerry.github.io/beat-the-chill/docs/og-image.png">
+  <meta property="og:url" content="https://createdbyjerry.github.io/beat-the-chill/design-system/">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/design-system.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+</head>
+<body class="ds">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="ds-header">
+    <div class="ds-header-inner panel">
+      <div>
+        <div class="eyebrow">Design system</div>
+        <h1 class="title-xl">Beat the Chill</h1>
+        <p class="subtitle">Tokens and components used by the game UI. Every value below is read live from <code>tokens/tokens.json</code>, the file that builds <code>assets/css/tokens.css</code>.</p>
+      </div>
+      <a class="cta-btn" href="../">Play the game</a>
+    </div>
+    <nav class="ds-nav" aria-label="Design system sections">
+      <a href="#color">Color</a>
+      <a href="#scene">Scene</a>
+      <a href="#type">Typography</a>
+      <a href="#spacing">Spacing</a>
+      <a href="#shape">Shape and effects</a>
+      <a href="#motion">Motion</a>
+      <a href="#images">Images</a>
+      <a href="#components">Components</a>
+      <a href="#tokens">All tokens</a>
+    </nav>
+  </header>
+
+  <main class="ds-main" id="main">
+    <p class="ds-status" id="token-status" role="status">Loading tokens…</p>
+
+    <section class="ds-section" id="color" aria-labelledby="h-color">
+      <h2 id="h-color" class="ds-h2">Color</h2>
+      <p class="ds-lede">The palette (<code>c-</code>) holds raw values; components use the semantic roles (<code>color-</code>) only. Click a swatch to copy its variable.</p>
+      <h3 class="ds-h3">Palette</h3>
+      <div class="ds-swatches" data-group="palette"></div>
+      <h3 class="ds-h3">Semantic roles</h3>
+      <div class="ds-swatches" data-group="semantic"></div>
+    </section>
+
+    <section class="ds-section" id="scene" aria-labelledby="h-scene">
+      <h2 id="h-scene" class="ds-h2">Scene (3D)</h2>
+      <p class="ds-lede"><code>main.js</code> reads these with <code>getComputedStyle</code>, so the sky, fog, lights and placeholder models follow the tokens too. The sky blends from the dusk stops to the midnight stops over 70 seconds.</p>
+      <div class="ds-sky">
+        <figure class="ds-fig"><div class="ds-sky-strip" data-sky="dusk"></div><figcaption>Dusk</figcaption></figure>
+        <figure class="ds-fig"><div class="ds-sky-strip" data-sky="midnight"></div><figcaption>Midnight</figcaption></figure>
+      </div>
+      <div class="ds-swatches" data-group="scene"></div>
+    </section>
+
+    <section class="ds-section" id="type" aria-labelledby="h-type">
+      <h2 id="h-type" class="ds-h2">Typography</h2>
+      <p class="ds-lede">Inter, 400 to 800. One family; contrast comes from weight and size.</p>
+      <div class="ds-card panel">
+        <div class="ds-type-row"><span class="ds-meta">.title-xl · --fs-title</span><div class="title-xl">Beat the Chill</div></div>
+        <div class="ds-type-row"><span class="ds-meta">.title-xl.title-md</span><div class="title-xl title-md">Paused</div></div>
+        <div class="ds-type-row"><span class="ds-meta">.title-xl.title-sm</span><div class="title-xl title-sm">Loading</div></div>
+        <div class="ds-type-row"><span class="ds-meta">.hud-timer · --fs-timer</span><div class="hud-timer">01:23.4</div></div>
+        <div class="ds-type-row"><span class="ds-meta">.hud-count · --fs-count</span><div class="hud-count">9 / 14</div></div>
+        <div class="ds-type-row"><span class="ds-meta">.final-time · --fs-final</span><div class="final-time">Final time  01:42.6</div></div>
+        <div class="ds-type-row"><span class="ds-meta">.subtitle · --fs-subtitle</span><p class="subtitle">After a grizzly shredded Jack's clothes, he must race the setting sun.</p></div>
+        <div class="ds-type-row"><span class="ds-meta">.steps · --fs-body</span><ol class="steps"><li>Sprint across the curved earth.</li><li>Swing your axe.</li></ol></div>
+        <div class="ds-type-row"><span class="ds-meta">.eyebrow · --fs-caption</span><div class="eyebrow">All wood collected</div></div>
+      </div>
+      <div class="ds-tables">
+        <div class="ds-table-wrap"><table class="ds-table" id="t-fs"><caption>Font sizes</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Specimen</th></tr></thead><tbody></tbody></table></div>
+        <div class="ds-table-wrap"><table class="ds-table" id="t-font"><caption>Families, weights, line heights and letter spacing</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="spacing" aria-labelledby="h-spacing">
+      <h2 id="h-spacing" class="ds-h2">Spacing</h2>
+      <p class="ds-lede"><code>space-N</code> is N pixels. Named spacing tokens point at the scale and change in the media blocks below.</p>
+      <div class="ds-table-wrap"><table class="ds-table" id="t-space"><caption>Spacing scale and named spacing</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Size</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="shape" aria-labelledby="h-shape">
+      <h2 id="h-shape" class="ds-h2">Shape, effects and layout</h2>
+      <div class="ds-table-wrap"><table class="ds-table" id="t-shape"><caption>Radius, shadows, glows, blur, z-index, breakpoints and sizes</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="motion" aria-labelledby="h-motion">
+      <h2 id="h-motion" class="ds-h2">Motion</h2>
+      <p class="ds-lede">With <code>prefers-reduced-motion</code>, the durations drop to 0s, the +1 fades in place without its sparkles, and the game cuts the camera sweeps.</p>
+      <div class="ds-table-wrap"><table class="ds-table" id="t-motion"><caption>Durations and easing</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead><tbody></tbody></table></div>
+      <div class="ds-table-wrap"><table class="ds-table" id="t-media"><caption>Media overrides</caption><thead><tr><th scope="col">Media query</th><th scope="col">Token</th><th scope="col">Value</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="ds-section" id="images" aria-labelledby="h-images">
+      <h2 id="h-images" class="ds-h2">Images</h2>
+      <div class="ds-assets">
+        <figure class="ds-fig panel ds-asset no-roots"><img src="../assets/images/corner-panel.png" alt="Root corner ornament" width="66" height="61" loading="lazy"><figcaption><code>--image-corner-panel</code></figcaption></figure>
+        <figure class="ds-fig panel ds-asset no-roots"><img src="../assets/images/corner-button.png" alt="Button corner curl" width="25" height="25" loading="lazy"><figcaption><code>--image-corner-button</code></figcaption></figure>
+        <figure class="ds-fig panel ds-asset no-roots"><img src="../assets/images/favicon.svg" alt="Beat the Chill favicon" width="48" height="48" loading="lazy"><figcaption><code>favicon.svg</code></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="components" aria-labelledby="h-components">
+      <h2 id="h-components" class="ds-h2">Components</h2>
+
+      <h3 class="ds-h3">Panels and root ornaments</h3>
+      <p class="ds-lede">Every <code>.panel</code> gets four corner roots from <code>ornaments.js</code>. The modifiers switch to the smaller <code>size-root-*</code> tokens.</p>
+      <div class="ds-panels">
+        <figure class="ds-fig"><div class="panel ds-panel-lg"><div class="eyebrow">Default</div><div class="hud-count">66 × 62</div></div><figcaption><code>.panel</code></figcaption></figure>
+        <figure class="ds-fig"><div class="panel small-roots ds-panel-demo"><div class="eyebrow">Small</div><div class="hud-count">44 × 41</div></div><figcaption><code>.panel.small-roots</code></figcaption></figure>
+        <figure class="ds-fig"><div class="panel hud-roots ds-panel-demo"><div class="eyebrow">HUD</div><div class="hud-count">34 × 32</div></div><figcaption><code>.panel.hud-roots</code></figcaption></figure>
+      </div>
+
+      <h3 class="ds-h3">Buttons</h3>
+      <p class="ds-lede">The CTA thickens its stroke and grows a curl in its top-left corner on hover and focus, and turns pine green while pressed.</p>
+      <div class="ds-row panel">
+        <figure class="ds-fig"><button type="button" class="cta-btn">Start</button><figcaption>Rest</figcaption></figure>
+        <figure class="ds-fig"><button type="button" class="cta-btn is-hover" tabindex="-1">Start</button><figcaption>Hover / focus</figcaption></figure>
+        <figure class="ds-fig"><button type="button" class="cta-btn is-active" tabindex="-1">Start</button><figcaption>Pressed</figcaption></figure>
+      </div>
+      <div class="ds-row panel">
+        <figure class="ds-fig"><button type="button" class="padbtn" aria-label="Forward"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5"/></svg></button><figcaption>Pad · rest</figcaption></figure>
+        <figure class="ds-fig"><button type="button" class="padbtn is-hover" tabindex="-1" aria-label="Forward"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5"/></svg></button><figcaption>Pad · hover</figcaption></figure>
+        <figure class="ds-fig"><button type="button" class="padbtn is-pressed" tabindex="-1" aria-label="Chop"><span aria-hidden="true">🪓</span></button><figcaption>Pad · pressed</figcaption></figure>
+      </div>
+
+      <h3 class="ds-h3">Overlay card and controls list</h3>
+      <div class="ds-overlay">
+        <div class="overlay-card compact panel">
+          <div class="title-xl title-md">Paused</div>
+          <div class="pause-keys">
+            <div class="eyebrow">Controls</div>
+            <b>W A S D</b> / Arrows: walk &amp; turn<br>
+            <b>Space</b>: chop<br>
+            <b>P</b> / <b>Esc</b>: pause<br>
+            <b>R</b>: restart
+          </div>
+          <button type="button" class="cta-btn">Resume</button>
+          <div class="credits-line spaced">Designed by Jerry Borunda</div>
+        </div>
+      </div>
+
+      <h3 class="ds-h3">HUD and win bar</h3>
+      <div class="ds-row ds-night">
+        <div class="panel hud-roots ds-hud"><div class="eyebrow">Time</div><div class="hud-timer">01:23.4</div></div>
+        <div class="panel hud-roots ds-hud ds-hud-end"><div class="eyebrow">Wood</div><div class="hud-count">9 / 14</div></div>
+        <div class="panel small-roots ds-win">
+          <div><div class="eyebrow">All wood collected</div><div class="final-time">Final time  01:42.6</div></div>
+          <button type="button" class="cta-btn">Chop again</button>
+        </div>
+      </div>
+
+      <h3 class="ds-h3">Feedback</h3>
+      <p class="ds-lede">In-world feedback sits on the night scene, so it is previewed on the night gradient.</p>
+      <div class="ds-night">
+        <figure class="ds-fig"><div class="go-text ds-go">GO!</div><figcaption>Countdown</figcaption></figure>
+        <figure class="ds-fig"><div class="pickup-popup ds-static"><div class="plus-text">+1</div></div><figcaption>Wood pickup</figcaption></figure>
+        <figure class="ds-fig ds-fig-bar">
+          <div class="loading-bar"><div class="loading-bar-fill" data-w="62"></div></div>
+          <div class="loading-count ds-on-night">9 / 14 assets</div>
+          <figcaption>Loading bar</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens" aria-labelledby="h-tokens">
+      <h2 id="h-tokens" class="ds-h2">All tokens</h2>
+      <div class="ds-table-wrap"><table class="ds-table" id="t-all"><caption>Every token in tokens/tokens.json</caption><thead><tr><th scope="col">Token</th><th scope="col">Type</th><th scope="col">Value</th><th scope="col">Description</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+
+  <footer class="ds-footer credits-line">Designed by Jerry Borunda</footer>
+  <div class="ds-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="../assets/js/design-system.js"></script>
+</body>
+</html>

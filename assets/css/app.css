@@ -1,0 +1,168 @@
+/* app.css
+   Game layout: the full-screen WebGL canvas and the HUD, touch pad and overlays floating above it.
+   Only var(--token) values. */
+
+html,
+body.game {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body.game {
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+#app canvas {
+  display: block;
+  touch-action: none;
+}
+#app canvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* HUD: hidden on the title screen, shown once a run starts */
+#hud-top,
+#total-block,
+#touch-controls {
+  display: none;
+}
+body.playing #hud-top {
+  display: flex;
+}
+body.playing #total-block {
+  display: block;
+}
+body.playing #touch-controls {
+  display: flex;
+}
+#hud-top {
+  position: absolute;
+  bottom: var(--space-hud-bottom);
+  left: var(--space-hud-side);
+  z-index: var(--z-hud);
+  pointer-events: none;
+}
+#timer-block {
+  padding: var(--space-12) var(--space-26);
+}
+#total-block {
+  position: absolute;
+  right: var(--space-hud-side);
+  bottom: var(--space-hud-bottom);
+  z-index: var(--z-hud);
+  padding: var(--space-12) var(--space-26);
+  text-align: right;
+  pointer-events: none;
+}
+
+/* Touch pad: only on narrow screens and coarse pointers */
+#touch-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-controls);
+  height: var(--size-controls-h);
+  pointer-events: none;
+}
+.pad {
+  position: absolute;
+  bottom: var(--space-22);
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(5, var(--size-pad));
+  grid-template-rows: var(--size-pad) var(--size-pad);
+  gap: var(--space-8);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+#btn-pause {
+  grid-column: 1;
+  grid-row: 2;
+}
+#btn-up {
+  grid-column: 3;
+  grid-row: 1;
+}
+#btn-left {
+  grid-column: 2;
+  grid-row: 2;
+}
+#btn-down {
+  grid-column: 3;
+  grid-row: 2;
+}
+#btn-right {
+  grid-column: 4;
+  grid-row: 2;
+}
+#btn-chop {
+  grid-column: 5;
+  grid-row: 2;
+}
+@media (min-width: 861px) and (pointer: fine) {
+  body.playing #touch-controls {
+    display: none;
+  }
+}
+@media (max-width: 860px), (pointer: coarse) {
+  .overlay .pause-keys {
+    display: none;
+  }
+}
+
+/* GO! countdown */
+#go-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-go);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-base) var(--motion-ease),
+    transform var(--motion-pop) var(--motion-ease-pop);
+}
+#go-text.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* +1 popups are positioned from JS over the chopped tree */
+#pickup-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-pickups);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Win bar */
+#win-bar {
+  position: absolute;
+  top: var(--space-30);
+  left: 50%;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  gap: var(--space-win-gap);
+  padding: var(--space-win-y) var(--space-win-right) var(--space-win-y) var(--space-win-x);
+  transform: translateX(-50%);
+}
+#win-bar.hidden {
+  display: none;
+}
+#win-bar .win-bar-text {
+  text-align: left;
+}
+#win-bar .cta-btn {
+  margin-top: 0;
+  white-space: nowrap;
+}
